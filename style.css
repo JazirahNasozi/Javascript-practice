@@ -3,108 +3,86 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background: linear-gradient(135deg, #0f0f0f, #1c1c1c);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #1a1a1a; /* dark background */
   margin: 0;
+  font-family: Arial, sans-serif;
 }
 
 .calculator {
-  background: #1e1e2f;
+  background: #0d0d0d; /* very dark gray */
   padding: 20px;
   border-radius: 20px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
   width: 320px;
-  max-width: 90%;
+  max-width: 90vw;
 }
 
-#display {
-  width: 100%;
-  height: 60px;
-  margin-bottom: 15px;
-  font-size: 26px;
-  text-align: right;
-  padding: 10px;
+.display {
+  background: #222;
+  color: gold;
+  font-size: 2rem;
+  padding: 15px;
   border-radius: 10px;
-  border: none;
-  background: #2c2c3c;
-  color: #00ffcc;
-  outline: none;
-  box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+  text-align: right;
+  margin-bottom: 20px;
+  overflow-x: auto;
 }
 
 .buttons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-gap: 12px;
+  gap: 12px;
 }
 
 button {
-  height: 65px;
-  font-size: 20px;
+  padding: 18px;
+  font-size: 1.2rem;
   border: none;
   border-radius: 12px;
+  background: #333;
+  color: gold;
   cursor: pointer;
-  background: #2c2c3c;
-  color: #ffffff;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.6);
   transition: all 0.2s ease;
 }
 
 button:hover {
-  background: #3a3a4f;
-  box-shadow: 0 0 15px #00ffcc;
-  color: #00ffcc;
+  background: #444;
+  box-shadow: 0 0 10px gold;
 }
 
 button:active {
   transform: scale(0.95);
-  box-shadow: 0 0 10px #00ffaa;
+  box-shadow: 0 0 15px gold inset;
 }
 
-/* Operators */
-button:nth-child(2),
-button:nth-child(3),
-button:nth-child(4),
-button:nth-child(8) {
-  background: #ff4d4d;
+.equal {
+  grid-column: span 2;
+  background: gold;
+  color: #111;
+  font-weight: bold;
+}
+
+.equal:hover {
+  background: #d4af37; /* darker gold */
+  box-shadow: 0 0 12px #d4af37;
+}
+
+.clear {
+  background: darkred;
   color: white;
 }
 
-button:nth-child(2):hover,
-button:nth-child(3):hover,
-button:nth-child(4):hover,
-button:nth-child(8):hover {
-  background: #ff6666;
-  box-shadow: 0 0 15px #ff4d4d;
+.clear:hover {
+  background: red;
+  box-shadow: 0 0 12px red;
 }
 
-/* Equal button */
-button:nth-child(15) {
-  grid-row: span 2;
-  background: #00cc66;
-  color: white;
-}
-
-button:nth-child(15):hover {
-  background: #00e676;
-  box-shadow: 0 0 15px #00ff99;
-}
-
-/* 📱 Mobile Responsive */
-@media (max-width: 480px) {
+@media (max-width: 500px) {
   .calculator {
-    width: 100%;
-    max-width: 350px;
-    padding: 15px;
+    width: 95vw;
   }
-
-  #display {
-    height: 50px;
-    font-size: 22px;
-  }
-
   button {
-    height: 55px;
-    font-size: 18px;
+    font-size: 1rem;
+    padding: 14px;
   }
 }
